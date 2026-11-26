@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="A small language model assistant, built in the open through careful experiments. Explore the interactive prototype and research notebook.">
+    <title>
+      Assistant SLM — Small model. Thoughtful assistance.
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer>
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="topbar">
+      <a href="#playground" class="brand" aria-label="Assistant SLM home">
+        <span class="brand-mark" aria-hidden="true">
+          a
+          <span>
+            ✳
+          </span>
+        </span>
+        <span>
+          assistant
+          <span class="brand-sub">
+            / SLM
+          </span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#playground" class="nav-link active">
+          Playground
+        </a>
+        <a href="#notebook" class="nav-link">
+          Project notebook
+          <span class="nav-dot">
+          </span>
+        </a>
+      </nav>
+      <button class="project-status" id="about-button">
+        <span class="status-dot">
+        </span>
+        A work in progress
+        <span aria-hidden="true">
+          ↗
+        </span>
+      </button>
+    </header>
+    <main id="main">
+      <div id="playground-view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="tiny-spark" aria-hidden="true">
+                ✳
+              </span>
+              INDEPENDENT EXPERIMENT / ASSISTANT SLM
+            </div>
+            <h1 id="hero-title">
+              Small model.
+              <br>
+              <em>
+                Thoughtful assistance.
+              </em>
+            </h1>
+            <p>
+              An assistant for the everyday things.
+              <br>
+              Finding clarity, shaping ideas, and asking the right questions.
+            </p>
+            <a href="#workspace" class="text-link">
+              Take it for a conversation
+              <span aria-hidden="true">
+                ↘
+              </span>
+            </a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one">
+            </div>
+            <div class="orbit orbit-two">
+            </div>
+            <div class="orb">
+              <div class="orb-core">
+              </div>
+            </div>
+            <span class="art-coordinate top-coordinate">
+              LESS WEIGHT.
+            </span>
+            <span class="art-coordinate bottom-coordinate">
+              MORE INTENTION.
+            </span>
+            <span class="art-cross cross-one">
+              +
+            </span>
+            <span class="art-cross cross-two">
+              +
+            </span>
+          </div>
+          <div class="hero-bottom">
+            <span>
+              BUILT TO BE UNDERSTOOD.
+            </span>
+            <span>
+              A personal exploration in small language models
+              <span aria-hidden="true">
+                ↙
+              </span>
+            </span>
+          </div>
+        </section>
+        <section class="workspace-section" id="workspace" aria-label="Interactive assistant playground">
+          <div class="section-intro">
+            <div>
+              <span class="eyebrow">
+                THE PLAYGROUND
+              </span>
+              <h2>
+                A little help, a little more clarity.
+              </h2>
+            </div>
+            <span class="prototype-label">
+              <span class="status-dot">
+              </span>
+              Interactive prototype
+            </span>
+          </div>
+          <div class="workspace">
+            <aside class="sidebar" aria-label="Conversation controls">
+              <button id="new-chat" class="new-chat">
+                <span aria-hidden="true">
+                  ＋
+                </span>
+                New conversation
+                <kbd>
+                  ↵
+                </kbd>
+              </button>
+              <div class="sidebar-label">
+                EXPLORE A CAPABILITY
+              </div>
+              <div class="scenario-list" id="scenario-list">
+                <button class="scenario active" data-scenario="writing">
+                  <span class="scenario-icon" aria-hidden="true">
+                    Aa
+                  </span>
+                  <span>
+                    Shape your words
+                    <small>
+                      Write & refine
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+                <button class="scenario" data-scenario="grounding">
+                  <span class="scenario-icon" aria-hidden="true">
+                    ≡
+                  </span>
+                  <span>
+                    Find the facts
+                    <small>
+                      Read & understand
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+                <button class="scenario" data-scenario="clarification">
+                  <span class="scenario-icon" aria-hidden="true">
+                    ?
+                  </span>
+                  <span>
+                    Ask a better question
+                    <small>
+                      Clarify & continue
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              </div>
+              <div class="sidebar-note">
+                <span class="note-symbol" aria-hidden="true">
+                  ↳
+                </span>
+                <p>
+                  Good assistance begins
+                  <br>
+                  with understanding.
+                </p>
+              </div>
+              <div class="sidebar-bottom">
+                <span class="small-model-icon" aria-hidden="true">
+                  ✳
+                </span>
+                <div>
+                  Small by design.
+                  <small>
+                    Qwen3-0.6B · planned base model
+                  </small>
+                </div>
+              </div>
+            </aside>
+            <div class="chat-panel">
+              <div class="chat-header">
+                <div>
+                  <span class="chat-status-dot">
+                  </span>
+                  <span id="conversation-title">
+                    A space to think things through
+                  </span>
+                </div>
+                <button class="icon-button" id="download-chat" aria-label="Download conversation" title="Download conversation">
+                  ↓
+                </button>
+              </div>
+              <div class="chat-scroll" id="chat-scroll">
+                <div class="welcome" id="welcome">
+                  <span class="welcome-mark" aria-hidden="true">
+                    ✳
+                  </span>
+                  <h3>
+                    What’s on your mind?
+                  </h3>
+                  <p>
+                    Bring a rough thought, a piece of writing,
+                    <br>
+                    or something that needs a little untangling.
+                  </p>
+                  <div class="prompt-options" id="prompt-options">
+                  </div>
+                </div>
+                <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
+                </div>
+              </div>
+              <div class="composer-area">
+                <form id="chat-form">
+                  <label class="sr-only" for="prompt">
+                    Your message
+                  </label>
+                  <textarea id="prompt" rows="2" maxlength="2000" placeholder="Let’s make something clearer…"></textarea>
+                  <div class="composer-bottom">
+                    <span>
+                      <span aria-hidden="true">
+                        ↳
+                      </span>
+                      <span id="composer-hint">
+                        Try an example above, or explore your own prompt
+                      </span>
+                    </span>
+                    <button class="send-button" id="send" type="submit" aria-label="Send message">
+                      ↑
+                    </button>
+                  </div>
+                </form>
+                <p class="demo-disclosure">
+                  Scripted demo responses · Model connection is a future milestone
+                </p>
+              </div>
+            </div>
+            <aside class="inspector" aria-label="How this example works">
+              <div class="inspector-heading">
+                <span class="eyebrow">
+                  UNDER THE SURFACE
+                </span>
+                <span aria-hidden="true">
+                  ⌁
+                </span>
+              </div>
+              <h3 id="inspector-title">
+                The intention
+                <br>
+                behind the answer.
+              </h3>
+              <p class="inspector-description" id="inspector-description">
+              </p>
+              <div class="context-block">
+                <div class="context-label">
+                  <span aria-hidden="true">
+                    ▤
+                  </span>
+                  WHAT THE ASSISTANT GETS
+                </div>
+                <p id="context-text">
+                </p>
+              </div>
+              <div class="response-setting">
+                <label for="detail">
+                  Response style
+                  <span id="detail-value">
+                    Concise
+                  </span>
+                </label>
+                <input id="detail" type="range" min="0" max="1" value="0" aria-label="Response detail">
+                <div class="range-labels">
+                  <span>
+                    To the point
+                  </span>
+                  <span>
+                    A little more detail
+                  </span>
+                </div>
+              </div>
+              <div class="principle">
+                <span aria-hidden="true">
+                  ↗
+                </span>
+                <div id="principle-text">
+                </div>
+              </div>
+              <a href="#notebook" class="inspector-link">
+                See how we’re building it
+                <span aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </aside>
+          </div>
+        </section>
+        <section class="approach" aria-labelledby="approach-title">
+          <div class="approach-lead">
+            <span class="eyebrow">
+              SMALL, WITH PURPOSE
+            </span>
+            <h2 id="approach-title">
+              The work behind
+              <br>
+              <em>
+                a helpful answer.
+              </em>
+            </h2>
+            <p>
+              Start with a clear expectation.
+              <br>
+              Observe. Learn. Make it better.
+            </p>
+            <a class="text-link" href="#notebook">
+              Open the project notebook
+              <span aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </div>
+          <div class="approach-steps">
+            <article>
+              <span class="step-symbol" aria-hidden="true">
+                ↳
+              </span>
+              <div>
+                <h3>
+                  Understand the request.
+                </h3>
+                <p>
+                  Follow the user’s intention, constraints, and context across a conversation.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="step-symbol" aria-hidden="true">
+                ⌕
+              </span>
+              <div>
+                <h3>
+                  Stay close to the facts.
+                </h3>
+                <p>
+                  Use the information provided. Recognize when an important detail is missing.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="step-symbol" aria-hidden="true">
+                ↗
+              </span>
+              <div>
+                <h3>
+                  Improve with evidence.
+                </h3>
+                <p>
+                  Compare the base model with a fine-tuned adapter on fresh examples.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div id="notebook-view" hidden>
+        <section class="notebook-hero">
+          <div class="eyebrow">
+            THE PROJECT NOTEBOOK
+          </div>
+          <h1>
+            A small model.
+            <br>
+            <em>
+              A considered process.
+            </em>
+          </h1>
+          <p>
+            Building a standalone assistant, one understandable experiment at a time.
+          </p>
+          <span class="prototype-label">
+            <span class="status-dot">
+            </span>
+            Current stage · Frontend prototype
+          </span>
+        </section>
+        <section class="notebook-grid">
+          <div class="notebook-main">
+            <h2>
+              From intention to evidence.
+            </h2>
+            <p class="notebook-intro">
+              The frontend makes the experience tangible. The next experiments will tell us how well the model can deliver it.
+            </p>
+            <div class="timeline">
+              <details open>
+                <summary>
+                  <span class="timeline-dot complete">
+                  </span>
+                  <div>
+                    <small>
+                      FOUNDATION · PREPARED
+                    </small>
+                    <h3>
+                      Define a useful assistant
+                    </h3>
+                  </div>
+                  <span class="expand-icon">
+                    ＋
+                  </span>
+                </summary>
+                <div class="timeline-content">
+                  <p>
+                    A standalone assistant for following instructions, working with supplied text, drafting, and asking focused questions.
+                  </p>
+                  <p>
+                    Three initial development cases have expected behaviors. Earlier exploratory work includes a tool gateway, synthetic product data, and three passing gateway tests.
+                  </p>
+                </div>
+              </details>
+              <details open>
+                <summary>
+                  <span class="timeline-dot current">
+                  </span>
+                  <div>
+                    <small>
+                      EXPERIENCE · CURRENT
+                    </small>
+                    <h3>
+                      Make the idea interactive
+                    </h3>
+                  </div>
+                  <span class="expand-icon">
+                    ＋
+                  </span>
+                </summary>
+                <div class="timeline-content">
+                  <p>
+                    This frontend demonstrates sample interactions using authored responses. Explore writing, grounding, and clarification in the playground.
+                  </p>
+                  <a href="#playground" class="text-link">
+                    Try the prototype
+                    <span aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  <span class="timeline-dot">
+                  </span>
+                  <div>
+                    <small>
+                      BASELINE · PLANNED
+                    </small>
+                    <h3>
+                      Listen to the original model
+                    </h3>
+                  </div>
+                  <span class="expand-icon">
+                    ＋
+                  </span>
+                </summary>
+                <div class="timeline-content">
+                  <p>
+                    Run Qwen3-0.6B on agreed prompts. Record responses, latency, settings, and GPU memory. Inspect where it follows instructions and where it needs help.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  <span class="timeline-dot">
+                  </span>
+                  <div>
+                    <small>
+                      ADAPTATION · PLANNED
+                    </small>
+                    <h3>
+                      Train on the gaps we find
+                    </h3>
+                  </div>
+                  <span class="expand-icon">
+                    ＋
+                  </span>
+                </summary>
+                <div class="timeline-content">
+                  <p>
+                    Use supervised examples to train a small LoRA adapter while the base model weights stay frozen. Dataset review and runtime compatibility checks precede training.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  <span class="timeline-dot">
+                  </span>
+                  <div>
+                    <small>
+                      EVALUATION · PLANNED
+                    </small>
+                    <h3>
+                      Check whether it gets better
+                    </h3>
+                  </div>
+                  <span class="expand-icon">
+                    ＋
+                  </span>
+                </summary>
+                <div class="timeline-content">
+                  <p>
+                    Compare original and adapted responses on fresh cases. Record gains and regressions in instruction following, grounding, clarification, speed, and memory use.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <aside class="experiment-card">
+            <span class="eyebrow">
+              THE FIRST EXPERIMENT
+            </span>
+            <h3>
+              Keep the question
+              <br>
+              <em>
+                small enough to test.
+              </em>
+            </h3>
+            <dl>
+              <div>
+                <dt>
+                  Candidate model
+                </dt>
+                <dd>
+                  Qwen3-0.6B
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Proposed method
+                </dt>
+                <dd>
+                  LoRA / supervised fine-tuning
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Compute checked
+                </dt>
+                <dd>
+                  Colab · Tesla T4 · 15 GB
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Model runs
+                </dt>
+                <dd>
+                  Pending
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Free GPU access was verified in an earlier session. Availability varies between sessions.
+            </p>
+            <div class="experiment-note">
+              No model performance results have been measured yet.
+            </div>
+          </aside>
+        </section>
+        <section class="evaluation-section">
+          <div class="section-intro">
+            <div>
+              <span class="eyebrow">
+                BEFORE WE MEASURE
+              </span>
+              <h2>
+                Decide what a good answer means.
+              </h2>
+            </div>
+            <span class="muted-label">
+              3 development cases
+            </span>
+          </div>
+          <div id="evaluation-cases" class="evaluation-cases">
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a class="footer-brand" href="#playground">
+        assistant
+        <span>
+          / SLM
+        </span>
+      </a>
+      <span>
+        A personal project in thoughtful machine assistance.
+      </span>
+      <button id="footer-about">
+        About this prototype
+        <span aria-hidden="true">
+          ↗
+        </span>
+      </button>
+    </footer>
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <button class="dialog-close icon-button" aria-label="Close about dialog">
+        ×
+      </button>
+      <span class="eyebrow">
+        ASSISTANT SLM
+      </span>
+      <h2 id="about-title">
+        An idea you can
+        <br>
+        <em>
+          interact with.
+        </em>
+      </h2>
+      <p>
+        This is a portfolio prototype for a standalone small language model assistant. Its sample responses are authored in the frontend.
+      </p>
+      <p>
+        The planned research starts with a Qwen3-0.6B baseline, followed by targeted LoRA experiments and evaluation. Model training and live inference are pending.
+      </p>
+      <p>
+        Conversations stay in this browser tab’s session storage. Clearing the conversation removes them from the prototype.
+      </p>
+      <a href="#notebook" class="button-dark" id="dialog-notebook">
+        Explore the project notebook
+        <span aria-hidden="true">
+          ↗
+        </span>
+      </a>
+    </dialog>
+    <div class="toast" id="toast" role="status">
+    </div>
+  </body>
+</html>
