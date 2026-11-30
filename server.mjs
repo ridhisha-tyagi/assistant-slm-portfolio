@@ -26,4 +26,4 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(4173, '127.0.0.1', () => console.log('Assistant SLM preview: http://127.0.0.1:4173'));
+server.listen(3000, '0.0.0.0', () => console.log('Assistant SLM preview: http://0.0.0.0:3000'));

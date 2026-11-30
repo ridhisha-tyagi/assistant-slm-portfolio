@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "npm run check",
+    "lint": "npm run check",
     "check": "node --check app.js && node --check server.mjs"
   }
 }
