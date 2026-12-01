@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f6f5f0">
-    <meta name="description" content="A small language model assistant, built in the open through careful experiments. Explore the interactive prototype and research notebook.">
+    <meta name="description" content="A small language model assistant, built in the open through careful experiments. Explore the interactive prototype and research overview.">
     <title>
       Assistant SLM — Small model. Thoughtful assistance.
     </title>
@@ -20,7 +20,7 @@
       Skip to content
     </a>
     <header class="topbar">
-      <a href="#playground" class="brand" aria-label="Assistant SLM home">
+      <a href="#intro" class="brand" aria-label="Assistant SLM home">
         <span class="brand-mark" aria-hidden="true">
           a
           <span>
@@ -35,532 +35,106 @@
         </span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#playground" class="nav-link active">
-          Playground
+        <a href="#intro" class="nav-link active" data-route="intro">
+          Overview
         </a>
-        <a href="#notebook" class="nav-link">
-          Project notebook
+        <a href="#workspace" class="nav-link" data-route="workspace">
+          Workspace
           <span class="nav-dot">
           </span>
         </a>
       </nav>
-      <button class="project-status" id="about-button">
-        <span class="status-dot">
-        </span>
-        A work in progress
-        <span aria-hidden="true">
-          ↗
-        </span>
-      </button>
+      <div class="topbar-meta">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">
+            ☾
+          </span>
+          <span class="theme-label">
+            Dark
+          </span>
+        </button>
+        <button class="project-status" id="about-button">
+          About
+          <span aria-hidden="true">
+            ↗
+          </span>
+        </button>
+      </div>
     </header>
     <main id="main">
-      <div id="playground-view">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <span class="tiny-spark" aria-hidden="true">
-                ✳
-              </span>
-              INDEPENDENT EXPERIMENT / ASSISTANT SLM
-            </div>
-            <h1 id="hero-title">
-              Small model.
-              <br>
-              <em>
-                Thoughtful assistance.
-              </em>
-            </h1>
-            <p>
-              An assistant for the everyday things.
-              <br>
-              Finding clarity, shaping ideas, and asking the right questions.
-            </p>
-            <a href="#workspace" class="text-link">
-              Take it for a conversation
-              <span aria-hidden="true">
-                ↘
-              </span>
-            </a>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one">
-            </div>
-            <div class="orbit orbit-two">
-            </div>
-            <div class="orb">
-              <div class="orb-core">
-              </div>
-            </div>
-            <span class="art-coordinate top-coordinate">
-              LESS WEIGHT.
-            </span>
-            <span class="art-coordinate bottom-coordinate">
-              MORE INTENTION.
-            </span>
-            <span class="art-cross cross-one">
-              +
-            </span>
-            <span class="art-cross cross-two">
-              +
-            </span>
-          </div>
-          <div class="hero-bottom">
-            <span>
-              BUILT TO BE UNDERSTOOD.
-            </span>
-            <span>
-              A personal exploration in small language models
-              <span aria-hidden="true">
-                ↙
-              </span>
-            </span>
-          </div>
-        </section>
-        <section class="workspace-section" id="workspace" aria-label="Interactive assistant playground">
-          <div class="section-intro">
-            <div>
-              <span class="eyebrow">
-                THE PLAYGROUND
-              </span>
-              <h2>
-                A little help, a little more clarity.
-              </h2>
-            </div>
-            <span class="prototype-label">
-              <span class="status-dot">
-              </span>
-              Interactive prototype
-            </span>
-          </div>
-          <div class="workspace">
-            <aside class="sidebar" aria-label="Conversation controls">
-              <button id="new-chat" class="new-chat">
-                <span aria-hidden="true">
-                  ＋
-                </span>
-                New conversation
-                <kbd>
-                  ↵
-                </kbd>
-              </button>
-              <div class="sidebar-label">
-                EXPLORE A CAPABILITY
-              </div>
-              <div class="scenario-list" id="scenario-list">
-                <button class="scenario active" data-scenario="writing">
-                  <span class="scenario-icon" aria-hidden="true">
-                    Aa
-                  </span>
-                  <span>
-                    Shape your words
-                    <small>
-                      Write & refine
-                    </small>
-                  </span>
-                  <span class="scenario-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </button>
-                <button class="scenario" data-scenario="grounding">
-                  <span class="scenario-icon" aria-hidden="true">
-                    ≡
-                  </span>
-                  <span>
-                    Find the facts
-                    <small>
-                      Read & understand
-                    </small>
-                  </span>
-                  <span class="scenario-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </button>
-                <button class="scenario" data-scenario="clarification">
-                  <span class="scenario-icon" aria-hidden="true">
-                    ?
-                  </span>
-                  <span>
-                    Ask a better question
-                    <small>
-                      Clarify & continue
-                    </small>
-                  </span>
-                  <span class="scenario-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </button>
-              </div>
-              <div class="sidebar-note">
-                <span class="note-symbol" aria-hidden="true">
-                  ↳
-                </span>
-                <p>
-                  Good assistance begins
-                  <br>
-                  with understanding.
-                </p>
-              </div>
-              <div class="sidebar-bottom">
-                <span class="small-model-icon" aria-hidden="true">
+      <div id="intro-view">
+        <section class="notebook-hero">
+          <div class="intro-hero-grid">
+            <div class="intro-hero-copy">
+              <div class="eyebrow">
+                <span class="tiny-spark" aria-hidden="true">
                   ✳
                 </span>
-                <div>
-                  Small by design.
-                  <small>
-                    Qwen3-0.6B · planned base model
-                  </small>
-                </div>
+                FRONTEND PROTOTYPE · ASSISTANT SLM
               </div>
-            </aside>
-            <div class="chat-panel">
-              <div class="chat-header">
-                <div>
-                  <span class="chat-status-dot">
+              <h1>
+                Small model.
+                <br>
+                <em>
+                  Thoughtful assistance.
+                </em>
+              </h1>
+              <p>
+                A frontend prototype for a bounded small-model assistant. Step inside the workspace to explore the model plan, method, and grounding behavior through the chat itself.
+              </p>
+              <div class="intro-actions">
+                <button type="button" class="button-primary" id="launch-workspace">
+                  Launch workspace
+                  <span aria-hidden="true">
+                    →
                   </span>
-                  <span id="conversation-title">
-                    A space to think things through
-                  </span>
-                </div>
-                <button class="icon-button" id="download-chat" aria-label="Download conversation" title="Download conversation">
-                  ↓
                 </button>
               </div>
-              <div class="chat-scroll" id="chat-scroll">
-                <div class="welcome" id="welcome">
-                  <span class="welcome-mark" aria-hidden="true">
-                    ✳
-                  </span>
-                  <h3>
-                    What’s on your mind?
-                  </h3>
-                  <p>
-                    Bring a rough thought, a piece of writing,
-                    <br>
-                    or something that needs a little untangling.
-                  </p>
-                  <div class="prompt-options" id="prompt-options">
-                  </div>
-                </div>
-                <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
-                </div>
-              </div>
-              <div class="composer-area">
-                <form id="chat-form">
-                  <label class="sr-only" for="prompt">
-                    Your message
-                  </label>
-                  <textarea id="prompt" rows="2" maxlength="2000" placeholder="Let’s make something clearer…"></textarea>
-                  <div class="composer-bottom">
-                    <span>
-                      <span aria-hidden="true">
-                        ↳
-                      </span>
-                      <span id="composer-hint">
-                        Try an example above, or explore your own prompt
-                      </span>
-                    </span>
-                    <button class="send-button" id="send" type="submit" aria-label="Send message">
-                      ↑
-                    </button>
-                  </div>
-                </form>
-                <p class="demo-disclosure">
-                  Scripted demo responses · Model connection is a future milestone
-                </p>
-              </div>
             </div>
-            <aside class="inspector" aria-label="How this example works">
-              <div class="inspector-heading">
+            <div class="intro-emblem" aria-hidden="true">
+              <div class="orbit orbit-one">
+              </div>
+              <div class="orbit orbit-two">
+              </div>
+              <div class="orb">
+                <div class="orb-core">
+                </div>
+              </div>
+              <span class="art-coordinate top-coordinate">
+                LESS WEIGHT.
+              </span>
+              <span class="art-coordinate bottom-coordinate">
+                MORE INTENTION.
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="intro-essentials">
+          <div class="intro-cases-col">
+            <div class="section-intro">
+              <div>
                 <span class="eyebrow">
-                  UNDER THE SURFACE
+                  CORE CASES · TARGETS
                 </span>
-                <span aria-hidden="true">
-                  ⌁
-                </span>
+                <h2>
+                  Three behaviors the prototype tests
+                </h2>
               </div>
-              <h3 id="inspector-title">
-                The intention
-                <br>
-                behind the answer.
-              </h3>
-              <p class="inspector-description" id="inspector-description">
-              </p>
-              <div class="context-block">
-                <div class="context-label">
-                  <span aria-hidden="true">
-                    ▤
-                  </span>
-                  WHAT THE ASSISTANT GETS
-                </div>
-                <p id="context-text">
-                </p>
-              </div>
-              <div class="response-setting">
-                <label for="detail">
-                  Response style
-                  <span id="detail-value">
-                    Concise
-                  </span>
-                </label>
-                <input id="detail" type="range" min="0" max="1" value="0" aria-label="Response detail">
-                <div class="range-labels">
-                  <span>
-                    To the point
-                  </span>
-                  <span>
-                    A little more detail
-                  </span>
-                </div>
-              </div>
-              <div class="principle">
-                <span aria-hidden="true">
-                  ↗
-                </span>
-                <div id="principle-text">
-                </div>
-              </div>
-              <a href="#notebook" class="inspector-link">
-                See how we’re building it
-                <span aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </aside>
-          </div>
-        </section>
-        <section class="approach" aria-labelledby="approach-title">
-          <div class="approach-lead">
-            <span class="eyebrow">
-              SMALL, WITH PURPOSE
-            </span>
-            <h2 id="approach-title">
-              The work behind
-              <br>
-              <em>
-                a helpful answer.
-              </em>
-            </h2>
-            <p>
-              Start with a clear expectation.
-              <br>
-              Observe. Learn. Make it better.
-            </p>
-            <a class="text-link" href="#notebook">
-              Open the project notebook
-              <span aria-hidden="true">
-                ↗
+              <span class="muted-label">
+                Runs pending
               </span>
-            </a>
-          </div>
-          <div class="approach-steps">
-            <article>
-              <span class="step-symbol" aria-hidden="true">
-                ↳
-              </span>
-              <div>
-                <h3>
-                  Understand the request.
-                </h3>
-                <p>
-                  Follow the user’s intention, constraints, and context across a conversation.
-                </p>
-              </div>
-            </article>
-            <article>
-              <span class="step-symbol" aria-hidden="true">
-                ⌕
-              </span>
-              <div>
-                <h3>
-                  Stay close to the facts.
-                </h3>
-                <p>
-                  Use the information provided. Recognize when an important detail is missing.
-                </p>
-              </div>
-            </article>
-            <article>
-              <span class="step-symbol" aria-hidden="true">
-                ↗
-              </span>
-              <div>
-                <h3>
-                  Improve with evidence.
-                </h3>
-                <p>
-                  Compare the base model with a fine-tuned adapter on fresh examples.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-      <div id="notebook-view" hidden>
-        <section class="notebook-hero">
-          <div class="eyebrow">
-            THE PROJECT NOTEBOOK
-          </div>
-          <h1>
-            A small model.
-            <br>
-            <em>
-              A considered process.
-            </em>
-          </h1>
-          <p>
-            Building a standalone assistant, one understandable experiment at a time.
-          </p>
-          <span class="prototype-label">
-            <span class="status-dot">
-            </span>
-            Current stage · Frontend prototype
-          </span>
-        </section>
-        <section class="notebook-grid">
-          <div class="notebook-main">
-            <h2>
-              From intention to evidence.
-            </h2>
-            <p class="notebook-intro">
-              The frontend makes the experience tangible. The next experiments will tell us how well the model can deliver it.
-            </p>
-            <div class="timeline">
-              <details open>
-                <summary>
-                  <span class="timeline-dot complete">
-                  </span>
-                  <div>
-                    <small>
-                      FOUNDATION · PREPARED
-                    </small>
-                    <h3>
-                      Define a useful assistant
-                    </h3>
-                  </div>
-                  <span class="expand-icon">
-                    ＋
-                  </span>
-                </summary>
-                <div class="timeline-content">
-                  <p>
-                    A standalone assistant for following instructions, working with supplied text, drafting, and asking focused questions.
-                  </p>
-                  <p>
-                    Three initial development cases have expected behaviors. Earlier exploratory work includes a tool gateway, synthetic product data, and three passing gateway tests.
-                  </p>
-                </div>
-              </details>
-              <details open>
-                <summary>
-                  <span class="timeline-dot current">
-                  </span>
-                  <div>
-                    <small>
-                      EXPERIENCE · CURRENT
-                    </small>
-                    <h3>
-                      Make the idea interactive
-                    </h3>
-                  </div>
-                  <span class="expand-icon">
-                    ＋
-                  </span>
-                </summary>
-                <div class="timeline-content">
-                  <p>
-                    This frontend demonstrates sample interactions using authored responses. Explore writing, grounding, and clarification in the playground.
-                  </p>
-                  <a href="#playground" class="text-link">
-                    Try the prototype
-                    <span aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </div>
-              </details>
-              <details>
-                <summary>
-                  <span class="timeline-dot">
-                  </span>
-                  <div>
-                    <small>
-                      BASELINE · PLANNED
-                    </small>
-                    <h3>
-                      Listen to the original model
-                    </h3>
-                  </div>
-                  <span class="expand-icon">
-                    ＋
-                  </span>
-                </summary>
-                <div class="timeline-content">
-                  <p>
-                    Run Qwen3-0.6B on agreed prompts. Record responses, latency, settings, and GPU memory. Inspect where it follows instructions and where it needs help.
-                  </p>
-                </div>
-              </details>
-              <details>
-                <summary>
-                  <span class="timeline-dot">
-                  </span>
-                  <div>
-                    <small>
-                      ADAPTATION · PLANNED
-                    </small>
-                    <h3>
-                      Train on the gaps we find
-                    </h3>
-                  </div>
-                  <span class="expand-icon">
-                    ＋
-                  </span>
-                </summary>
-                <div class="timeline-content">
-                  <p>
-                    Use supervised examples to train a small LoRA adapter while the base model weights stay frozen. Dataset review and runtime compatibility checks precede training.
-                  </p>
-                </div>
-              </details>
-              <details>
-                <summary>
-                  <span class="timeline-dot">
-                  </span>
-                  <div>
-                    <small>
-                      EVALUATION · PLANNED
-                    </small>
-                    <h3>
-                      Check whether it gets better
-                    </h3>
-                  </div>
-                  <span class="expand-icon">
-                    ＋
-                  </span>
-                </summary>
-                <div class="timeline-content">
-                  <p>
-                    Compare original and adapted responses on fresh cases. Record gains and regressions in instruction following, grounding, clarification, speed, and memory use.
-                  </p>
-                </div>
-              </details>
+            </div>
+            <div id="evaluation-cases" class="evaluation-cases">
             </div>
           </div>
           <aside class="experiment-card">
             <span class="eyebrow">
-              THE FIRST EXPERIMENT
+              PLANNED SETUP
             </span>
-            <h3>
-              Keep the question
-              <br>
-              <em>
-                small enough to test.
-              </em>
-            </h3>
             <dl>
               <div>
                 <dt>
-                  Candidate model
+                  Target model
                 </dt>
                 <dd>
                   Qwen3-0.6B
@@ -568,7 +142,7 @@
               </div>
               <div>
                 <dt>
-                  Proposed method
+                  Method
                 </dt>
                 <dd>
                   LoRA / supervised fine-tuning
@@ -587,54 +161,190 @@
                   Model runs
                 </dt>
                 <dd>
-                  Pending
+                  Pending · authored demo active
                 </dd>
               </div>
             </dl>
-            <p>
-              Free GPU access was verified in an earlier session. Availability varies between sessions.
-            </p>
-            <div class="experiment-note">
-              No model performance results have been measured yet.
-            </div>
           </aside>
         </section>
-        <section class="evaluation-section">
-          <div class="section-intro">
-            <div>
-              <span class="eyebrow">
-                BEFORE WE MEASURE
-              </span>
-              <h2>
-                Decide what a good answer means.
-              </h2>
-            </div>
-            <span class="muted-label">
-              3 development cases
+        <footer>
+          <a class="footer-brand" href="#workspace">
+            assistant
+            <span>
+              / SLM
             </span>
-          </div>
-          <div id="evaluation-cases" class="evaluation-cases">
+          </a>
+          <button id="footer-about">
+            About this prototype
+            <span aria-hidden="true">
+              ↗
+            </span>
+          </button>
+        </footer>
+      </div>
+      <div id="playground-view" class="app-stage" hidden>
+        <section class="workspace-section" id="workspace" aria-label="Interactive assistant workbench">
+          <div class="workspace">
+            <aside class="sidebar" aria-label="Conversation controls">
+              <button id="new-chat" class="new-chat" title="Start a new conversation (shortcut: N)">
+                <span aria-hidden="true">
+                  ＋
+                </span>
+                New conversation
+                <kbd aria-hidden="true">
+                  N
+                </kbd>
+              </button>
+              <div class="sidebar-label">
+                EXPLORE THE PROTOTYPE
+              </div>
+              <div class="scenario-list" id="scenario-list">
+                <button class="scenario active" data-scenario="model">
+                  <span class="scenario-icon" aria-hidden="true">
+                    ✳
+                  </span>
+                  <span>
+                    SLM &amp; scope
+                    <small>
+                      What it is, why &amp; tasks
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+                <button class="scenario" data-scenario="method">
+                  <span class="scenario-icon" aria-hidden="true">
+                    ≡
+                  </span>
+                  <span>
+                    Method &amp; plan
+                    <small>
+                      LoRA, limits &amp; eval
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+                <button class="scenario" data-scenario="behavior">
+                  <span class="scenario-icon" aria-hidden="true">
+                    ?
+                  </span>
+                  <span>
+                    Grounding &amp; UX
+                    <small>
+                      Context &amp; clarity
+                    </small>
+                  </span>
+                  <span class="scenario-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              </div>
+              <div class="sidebar-threads" id="sidebar-threads" hidden>
+                <div class="sidebar-label">
+                  RECENT THREADS
+                </div>
+                <div class="thread-list" id="thread-list" role="list">
+                </div>
+              </div>
+              <div class="sidebar-note">
+                <span class="note-symbol" aria-hidden="true">
+                  ↳
+                </span>
+                <p>
+                  Ask the prototype how it is built and why.
+                </p>
+              </div>
+              <div class="sidebar-bottom">
+                <span class="small-model-icon" aria-hidden="true">
+                  ✳
+                </span>
+                <div>
+                  Prototype simulation
+                  <small>
+                    Authored responses · live model pending
+                  </small>
+                </div>
+              </div>
+            </aside>
+            <div class="chat-panel">
+              <div class="chat-header">
+                <div>
+                  <span class="chat-status-dot">
+                  </span>
+                  <span id="conversation-title">
+                    Ask how the SLM prototype works
+                  </span>
+                </div>
+                <div class="chat-header-actions">
+                  <button type="button" class="settings-trigger" id="open-settings" aria-haspopup="dialog" aria-label="Settings and preferences">
+                    <span aria-hidden="true">⚙</span>
+                    <span>Settings &amp; preferences</span>
+                    <span class="settings-badge" id="settings-style-badge">Concise</span>
+                  </button>
+                  <button class="icon-button" id="download-chat" aria-label="Download conversation" title="Download conversation">
+                    ↓
+                  </button>
+                </div>
+              </div>
+              <div class="chat-scroll" id="chat-scroll">
+                <div class="welcome" id="welcome">
+                  <div class="welcome-emblem" aria-hidden="true">
+                    <div class="orbit orbit-one">
+                    </div>
+                    <div class="orbit orbit-two">
+                    </div>
+                    <div class="orb">
+                      <div class="orb-core">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eyebrow welcome-eyebrow">
+                    INTERACTIVE WALKTHROUGH
+                  </div>
+                  <h1>
+                    Ask me about the <em>SLM</em>.
+                  </h1>
+                  <p>
+                    Instead of static feature banners, this prototype chat explains its own architecture—the target model, fine-tuning method, compute plan, and interface choices.
+                  </p>
+                  <div class="prompt-options" id="prompt-options">
+                  </div>
+                </div>
+                <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
+                </div>
+              </div>
+              <div class="composer-area">
+                <form id="chat-form">
+                  <label class="sr-only" for="prompt">
+                    Your message
+                  </label>
+                  <textarea id="prompt" rows="2" maxlength="2000" placeholder="Ask about the model, training method, compute, or UI choices…"></textarea>
+                  <div class="composer-bottom">
+                    <span>
+                      <span aria-hidden="true">
+                        ↳
+                      </span>
+                      <span id="composer-hint">
+                        Try a prompt above, or ask your own question about the prototype
+                      </span>
+                    </span>
+                    <button class="send-button" id="send" type="submit" aria-label="Send message">
+                      ↑
+                    </button>
+                  </div>
+                </form>
+                <p class="demo-disclosure">
+                  Authored prototype simulation · Model training and live inference are planned milestones
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       </div>
     </main>
-    <footer>
-      <a class="footer-brand" href="#playground">
-        assistant
-        <span>
-          / SLM
-        </span>
-      </a>
-      <span>
-        A personal project in thoughtful machine assistance.
-      </span>
-      <button id="footer-about">
-        About this prototype
-        <span aria-hidden="true">
-          ↗
-        </span>
-      </button>
-    </footer>
     <dialog id="about-dialog" aria-labelledby="about-title">
       <button class="dialog-close icon-button" aria-label="Close about dialog">
         ×
@@ -650,7 +360,7 @@
         </em>
       </h2>
       <p>
-        This is a portfolio prototype for a standalone small language model assistant. Its sample responses are authored in the frontend.
+        This is a frontend portfolio prototype for a standalone small language model assistant. Its walkthrough responses are authored in the frontend so you can explore the concept interactively.
       </p>
       <p>
         The planned research starts with a Qwen3-0.6B baseline, followed by targeted LoRA experiments and evaluation. Model training and live inference are pending.
@@ -658,12 +368,121 @@
       <p>
         Conversations stay in this browser tab’s session storage. Clearing the conversation removes them from the prototype.
       </p>
-      <a href="#notebook" class="button-dark" id="dialog-notebook">
-        Explore the project notebook
+      <a href="#workspace" class="button-dark" id="dialog-notebook">
+        Open prototype workspace
         <span aria-hidden="true">
           ↗
         </span>
       </a>
+    </dialog>
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <button type="button" class="dialog-close icon-button settings-close" aria-label="Close settings and preferences">
+        ×
+      </button>
+      <span class="eyebrow">
+        SETTINGS &amp; PREFERENCES
+      </span>
+      <h2 id="settings-title">
+        Under the <em>surface</em>.
+      </h2>
+      <p class="inspector-description" id="inspector-description">
+      </p>
+      <div class="appearance-setting">
+        <span>
+          Appearance
+        </span>
+        <div class="theme-segmented" role="group" aria-label="Color theme">
+          <button type="button" class="theme-choice active" id="theme-light-btn" data-theme-choice="light" aria-pressed="true">
+            Light
+          </button>
+          <button type="button" class="theme-choice" id="theme-dark-btn" data-theme-choice="dark" aria-pressed="false">
+            Dark
+          </button>
+        </div>
+      </div>
+      <div class="response-setting">
+        <label for="detail">
+          Response style
+          <span id="detail-value">
+            Concise
+          </span>
+        </label>
+        <input id="detail" type="range" min="0" max="1" value="0" aria-label="Response detail">
+        <div class="range-labels">
+          <span>
+            To the point
+          </span>
+          <span>
+            A little more detail
+          </span>
+        </div>
+      </div>
+      <div class="context-block">
+        <div class="context-header">
+          <label class="context-label" for="context-input">
+            <span aria-hidden="true">
+              ▤
+            </span>
+            WHAT THE ASSISTANT GETS
+          </label>
+          <button type="button" class="context-reset" id="reset-context" hidden>
+            Reset
+          </button>
+        </div>
+        <textarea id="context-input" rows="3" maxlength="800" spellcheck="false"></textarea>
+        <div class="context-signal" id="context-signal" aria-live="polite"></div>
+      </div>
+      <div class="turn-anatomy" id="turn-anatomy" aria-label="Turn anatomy">
+        <div class="anatomy-top">
+          <div class="anatomy-heading">ANATOMY OF THIS TURN</div>
+          <span class="anatomy-turn-badge" id="anatomy-turn-badge" hidden></span>
+        </div>
+        <dl class="anatomy-list">
+          <div>
+            <dt>Constraint</dt>
+            <dd id="anatomy-constraint">Concise · Stay within context</dd>
+          </div>
+          <div>
+            <dt>Grounding</dt>
+            <dd id="anatomy-grounding">Ready for a prompt</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd id="anatomy-source">Preset spec</dd>
+          </div>
+        </dl>
+        <p class="anatomy-baseline" id="anatomy-baseline" hidden></p>
+        <div class="anatomy-compare" id="anatomy-compare" hidden>
+          <div class="compare-tabs" role="tablist" aria-label="Compare target vs untuned baseline risk">
+            <button type="button" class="compare-tab active" id="compare-tab-target" role="tab" aria-selected="true" data-compare="target">
+              Grounded target
+            </button>
+            <button type="button" class="compare-tab" id="compare-tab-risk" role="tab" aria-selected="false" data-compare="risk">
+              Untuned 0.6B risk
+            </button>
+          </div>
+          <p class="compare-preview" id="compare-preview"></p>
+          <span class="compare-note" id="compare-note">Authored prototype target</span>
+        </div>
+      </div>
+      <div class="principle">
+        <span aria-hidden="true">
+          ↗
+        </span>
+        <div id="principle-text">
+        </div>
+      </div>
+      <div class="settings-footer">
+        <a href="#intro" class="inspector-link" id="settings-overview-link">
+          Back to project overview
+          <span aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <button type="button" class="button-primary" id="settings-done">
+          Done
+        </button>
+      </div>
     </dialog>
     <div class="toast" id="toast" role="status">
     </div>
