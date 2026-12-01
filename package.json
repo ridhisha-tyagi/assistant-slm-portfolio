@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "build": "npm run check",
+    "build": "npm run check && node build.mjs",
     "lint": "npm run check",
-    "check": "node --check app.js && node --check server.mjs"
+    "check": "node --check app.js && node --check server.mjs && node --check build.mjs"
   }
 }

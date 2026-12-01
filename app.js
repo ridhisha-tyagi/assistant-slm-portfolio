@@ -571,7 +571,7 @@ function updateScenario() {
   $('#inspector-description').textContent = scenario.description;
   $('#context-input').value = getContextValue();
   $('#principle-text').textContent = scenario.principle;
-  $('#conversation-title').textContent = messages.length ? scenario.title : 'Ask how the SLM prototype works';
+  $('#conversation-title').textContent = messages.length ? scenario.title : 'Ask how Aide works';
   $('#detail').value = detailed ? '1' : '0';
   $('#detail-value').textContent = detailed ? 'Detailed' : 'Concise';
   $('#settings-style-badge').textContent = detailed ? 'Detailed' : 'Concise';
@@ -705,7 +705,7 @@ function renderMessages() {
     const symbol = document.createElement('span');
     symbol.textContent = '✳';
     symbol.setAttribute('aria-hidden', 'true');
-    name.append(symbol, document.createTextNode('Assistant SLM'));
+    name.append(symbol, document.createTextNode('Aide'));
     article.append(name);
 
     const textEl = document.createElement('div');
@@ -795,7 +795,7 @@ function renderMessages() {
 
     $('#messages').append(article);
   });
-  $('#conversation-title').textContent = messages.length ? scenarios[currentScenario].title : 'Ask how the SLM prototype works';
+  $('#conversation-title').textContent = messages.length ? scenarios[currentScenario].title : 'Ask how Aide works';
   $('#chat-scroll').scrollTop = $('#chat-scroll').scrollHeight;
 }
 
@@ -1279,9 +1279,9 @@ function respond(request) {
     };
   }
 
-  if (/^(hi|hello|hey|yo|start)\b/.test(text) || text.includes('who are you') || text.includes('help')) {
-    const conciseText = 'Welcome to the Assistant SLM walkthrough. Pick a question below to explore what an SLM is, why use one, what it can do, or how this prototype handles grounding.';
-    const detailedText = 'This is an authored interactive script for the `Assistant SLM` frontend prototype (`Qwen3-0.6B` planned). Use any prompt below—or ask your own question about SLMs, capabilities, `LoRA` adaptation, or grounding rules.';
+  if (/^(hi|hello|hey|yo|start)\b/.test(text) || text.includes('who are you') || text.includes('what is aide') || text.includes('help')) {
+    const conciseText = 'Hi—I’m Aide, an authored walkthrough for this small language model prototype. Pick a question below to explore what an SLM is, why use one, what Aide can do, or how grounding works.';
+    const detailedText = 'Hi—I’m `Aide`, an authored interactive script for this `Assistant SLM` frontend prototype (`Qwen3-0.6B` planned). Use any prompt below—or ask your own question about SLMs, capabilities, `LoRA` adaptation, or grounding rules.';
     return {
       text: detailed ? detailedText : conciseText,
       conciseText,
@@ -1292,14 +1292,14 @@ function respond(request) {
         'What kinds of tasks can a 0.6B assistant SLM actually do well?',
       ],
       anatomy: {
-        grounding: 'Introduced interactive SLM script',
+        grounding: 'Introduced Aide interactive SLM script',
         baselineNote: null,
       },
     };
   }
 
-  const fallbackConcise = 'Right now I’m an authored script built to walk through this SLM prototype. Try asking what an SLM is, why use a small model, what tasks it handles well, or test missing details in Settings & preferences.';
-  const fallbackDetailed = 'This prototype chat follows an authored walkthrough script rather than answering arbitrary open-ended queries. Try asking:\n• What an SLM is & why build with `Qwen3-0.6B`\n• What an assistant SLM can do (and where untuned models struggle)\n• Planned `LoRA` fine-tuning, `Colab T4` compute, or grounding tests via Settings & preferences';
+  const fallbackConcise = 'Right now I’m Aide’s authored script built to walk through this SLM prototype. Try asking what an SLM is, why use a small model, what tasks Aide handles well, or test missing details in Settings & preferences.';
+  const fallbackDetailed = 'This prototype chat follows Aide’s authored walkthrough script rather than answering arbitrary open-ended queries. Try asking:\n• What an SLM is & why build with `Qwen3-0.6B`\n• What Aide can do (and where untuned models struggle)\n• Planned `LoRA` fine-tuning, `Colab T4` compute, or grounding tests via Settings & preferences';
   return {
     text: detailed ? fallbackDetailed : fallbackConcise,
     conciseText: fallbackConcise,
@@ -1526,15 +1526,15 @@ $('#download-chat').addEventListener('click', () => {
     return;
   }
   const transcript = [
-    'ASSISTANT SLM — PROTOTYPE WALKTHROUGH TRANSCRIPT',
+    'AIDE (SLM) — PROTOTYPE WALKTHROUGH TRANSCRIPT',
     'Authored demo responses. No live model inference.',
     '',
-    ...messages.map((message) => `${message.role.toUpperCase()}\n${message.text}\n`),
+    ...messages.map((message) => `${message.role === 'assistant' ? 'AIDE' : 'USER'}\n${message.text}\n`),
   ].join('\n');
   const url = URL.createObjectURL(new Blob([transcript], { type: 'text/plain;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'assistant-slm-walkthrough.txt';
+  link.download = 'aide-slm-walkthrough.txt';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   notify('Conversation downloaded.');

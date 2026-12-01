@@ -1,30 +1,34 @@
-# Assistant SLM frontend
+# Aide — SLM frontend prototype
 
-This is the independent portfolio copy of the frontend from `ridhisha-tyagi/assistant-slm` at commit `476f6f0`. It has its own files and Git history. Continued SLM development happens in the original repository. Changes can be brought into this portfolio copy explicitly when desired.
-
-A responsive portfolio prototype for the standalone assistant. Built with HTML, CSS and browser JavaScript. The tiny Node server serves the frontend locally.
+This is the independent portfolio prototype for **Aide**, a bounded small language model assistant (`Qwen3-0.6B` planned baseline). Built with zero-dependency HTML, CSS, and browser JavaScript.
 
 ## Run locally
 
-From this folder, run `node server.mjs`, then open http://127.0.0.1:4173.
-Alternatively, run `npm run dev`. No dependency installation is needed.
+From this folder, run `node server.mjs` (or `npm run dev`), then open `http://127.0.0.1:3000`. No dependency installation is needed.
 
-Run `npm run check` to check JavaScript syntax. The frontend can also be served by any static host using this folder as the document root. Google Fonts provides DM Sans and Instrument Serif, with local fallback fonts when offline.
+Run `npm run check` to verify JavaScript syntax, or `npm run build` to run syntax checks and package the static site into `dist/`.
+
+## Deploy to Cloudflare
+
+Aide compiles to static files (`index.html`, `styles.css`, `app.js`, `_headers`) in `dist/` and requires no Node.js runtime in production.
+
+### Option 1: Cloudflare Workers (Git or CLI)
+
+`wrangler.jsonc` is preconfigured for Cloudflare Workers with Static Assets (`./dist`):
+
+- **Build command**: `npm run build`
+- **Deploy command**: `npx wrangler deploy`
+
+### Option 2: Cloudflare Pages (Git integration)
+
+- **Framework preset**: `None`
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
 
 ## Try the experience
 
-- Select a capability and use either suggested prompt.
-- Continue the supplied follow-up to explore a short conversation.
-- Choose concise or detailed style before sending an example.
-- Type a custom message. Requests outside the authored examples explain the demo's scope.
-- Use Enter to send and Shift+Enter for a new line.
-- Download a plain-text transcript or start a fresh conversation.
-- Open Project notebook, expand a milestone, and inspect evaluation criteria.
+- Explore **Overview** and launch **Workspace** to test Aide's interactive walkthrough across **SLM & scope**, **Method & plan**, and **Grounding & UX**.
+- Reply to follow-up clarifications directly in chat or switch between recent conversation threads saved per browser tab (`sessionStorage`).
+- Open **Settings & preferences** (`⚙`) or click **Inspect ↗** on any assistant message to switch light/dark mode, adjust response style, edit grounding context, or compare grounded targets against untuned `0.6B` baseline risks.
 
-Responses are authored examples selected by local rules. Live inference and fine-tuning remain future work. No user text is sent to a model service. Conversations persist across reloads in this tab's session storage. New conversation clears the stored conversation. No authentication or account setup is needed.
-
-## Implementation
-
-`index.html` defines the page and accessible controls. `styles.css` defines responsive layouts and motion preferences. `app.js` owns demo scenarios, conversation state, sample responses, navigation and transcript export. `server.mjs` serves an explicit allowlist of static files on loopback.
-
-Replace the sample-response function with an asynchronous inference client when a model service is ready. Keep the browser free of provider credentials. Model latency, grounding and safety will require their own evaluation after that integration.
+Responses are authored portfolio examples. Model training (`Qwen3-0.6B` + LoRA) and live inference remain planned milestones.
